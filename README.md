@@ -21,7 +21,7 @@ From the project directory:
 
 ```powershell
 dotnet build
-dotnet run --project HuntingTheManticore.csproj
+dotnet run
 ```
 
 ## How to play
