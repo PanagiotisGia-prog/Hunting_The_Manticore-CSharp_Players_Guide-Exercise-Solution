@@ -4,6 +4,10 @@ namespace HuntingTheManticore
 {
     internal class Program
     {
+        /*
+        These global variables track the Manticore's and city's health,
+        as well as the cannon's damage and attack type.
+        */
         static readonly int manticoreHealth = 10;
         static readonly int cityHealth = 15;
 
@@ -18,10 +22,11 @@ namespace HuntingTheManticore
         public static void Main(string[] _)
         {
             Random random = new Random();
-            int airshipDistance = random.Next(0, 101);
+            int airshipDistance = random.Next(0, 101); // The airship distance is chosen randomly from 0 to 100.
 
             BattleInit(airshipDistance: airshipDistance);
-
+            
+            // We check whether the city or the Manticore has reached zero health and display the appropriate ending message.
             if (manticoreCurrentHealth <= 0)
             {
                 var victoryMsg = new Table()
@@ -38,6 +43,10 @@ namespace HuntingTheManticore
             }
         }
 
+        /// <summary>
+        /// Initializes the battle loop and displays the opening game information.
+        /// </summary>
+        /// <param name="airshipDistance">The randomly chosen distance of the airship.</param>
         static void BattleInit(int airshipDistance)
         {
             int round = 1;
@@ -55,7 +64,7 @@ namespace HuntingTheManticore
             header.BorderColor(Color.DarkSeaGreen);
             AnsiConsole.Write(header);
 
-            while (cityCurrentHealth > 0)
+            while (cityCurrentHealth > 0) // This loop keeps the game running until the city's health reaches zero.
             {
                 var table = new Table()
                 .AddColumn("[#AF00D7]STATUS[/]")
@@ -112,7 +121,7 @@ namespace HuntingTheManticore
                     BattleReport(airship: airshipDistance);
                 }
 
-                if (manticoreCurrentHealth <= 0)
+                if (manticoreCurrentHealth <= 0) // If the Manticore's health reaches zero first, the loop ends.
                     return;
 
                 cityCurrentHealth -= 1;
@@ -120,6 +129,11 @@ namespace HuntingTheManticore
             }
         }
 
+        /// <summary>
+        /// Calculates the cannon damage and updates the attack type for the current round.
+        /// </summary>
+        /// <param name="currentRound">The current round number.</param>
+        /// <returns>The damage dealt by the cannon this round.</returns>
         static int CannonAttack(int currentRound)
         {
             if (currentRound % 3 == 0 && currentRound % 5 == 0)
@@ -146,6 +160,10 @@ namespace HuntingTheManticore
             return damage;
         }
 
+        /// <summary>
+        /// Compares the cannon's chosen range with the airship's distance and determines whether the attack hit, fell short, or overshot.
+        /// </summary>
+        /// <param name="airship">The hidden distance of the airship.</param>
         static void BattleReport(int airship)
         {
             if (cannonShoot > airship)
